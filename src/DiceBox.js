@@ -699,6 +699,11 @@ class DiceBox {
         }
 
         dicemesh.geometry = geom;
+        // Match swapDiceFace(): drop the value stored during simulateThrow() so
+        // throwFinished() re-reads the forced face after the real throw. Without
+        // this a forced d4 keeps its natural pre-simulation value (reason:
+        // "natural") and can spin at a high iterationLimit.
+        dicemesh.result = [];
     }
 
     //spawns one dicemesh object from a single vectordata object
